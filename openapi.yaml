@@ -1,0 +1,950 @@
+# This is your OpenAPI document.
+# Version of the OpenAPI specification. 3.0.0 is a good modern choice.
+openapi: 3.0.0
+
+# Info block: Provides metadata about your API.
+info:
+  title: Digitalent API
+  description: API resmi untuk program Digitalent Scholarship. Menyediakan akses ke profil pengguna, jadwal pelatihan, konten edukasi, dan informasi umum program.
+  version: 1.0.0
+  contact:
+    name: Digitalent Support
+    email: support@sdmdigital.id
+    url: https://digitalent.example.sdmdigital.id/kontak
+
+# Servers block: Lists the base URLs for your API.
+# You can have multiple servers, e.g., for development, staging, and production.
+servers:
+  - url: https://digitalent.example.sdmdigital.id # Base URL for web pages
+    description: Web/Pages Staging Server
+  - url: https://api.example.sdmdigital.id       # Base URL for API calls
+    description: API Staging Server
+  - url: https://dtsadmin.example.sdmdigital.id  # Base URL for Admin Portal
+    description: Admin Portal Staging Server
+
+# Paths block: This is where you will define all your API endpoints.
+# We will add our first endpoint here in the next step.
+paths:
+  /:
+    get:
+      summary: Get Home Page
+      description: Retrieves the main home page of the website.
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the home page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+        '500':
+          description: Internal Server Error. An unexpected condition was encountered.
+  /informasi:
+    get:
+      summary: Get Information Page
+      description: Retrieves the main information or registration page.
+      tags:
+        - Pages
+      responses:
+        # This describes the successful response where the HTML page is returned.
+        '200':
+          description: Successful response, returning the HTML page.
+          content:
+            text/html:
+              schema:
+                type: string
+                format: html
+        # This describes the case where the client's cached version is still valid.
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+
+  /forgot-pass:
+    get:
+      summary: Get Forgot Password Page
+      description: Retrieves the page where a user can request to reset their password.
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML page for password reset.
+          content:
+            text/html:
+              schema:
+                type: string
+  /login:
+    get:
+      summary: Get Login Page
+      description: Retrieves the HTML page for user login.
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the login page.
+          content:
+            text/html:
+              schema:
+                type: string
+  
+  /register:
+    get:
+      summary: Get Registration Page
+      description: Retrieves the HTML page for user registration.
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the registration page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+  
+  /app-portal:
+    get:
+      summary: Get Application Portal Page
+      description: Retrieves the main application portal page.
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the application portal page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+  
+  /faq:
+    get:
+      summary: Get FAQ Page
+      description: Retrieves the Frequently Asked Questions (FAQ) page.
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the FAQ page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+
+  /cek-sertifikat:
+    get:
+      summary: Get Certificate Check Page
+      description: Retrieves the page where users can check their certificate status.
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the certificate check page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+
+  /mitra:
+    get:
+      summary: Get Mitra Page
+      description: Retrieves the Mitra (Partners) page.
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the Mitra page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+        '404':
+          description: Not Found. The requested page could not be found.
+
+  /kontak:
+    get:
+      summary: Get Contact Page
+      description: Retrieves the Kontak (Contact Us) page.
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the contact page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+
+  /tema/populer:
+    get:
+      summary: Get Popular Themes Page
+      description: Retrieves the page displaying popular themes (Tema Populer).
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the popular themes page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+
+  /program:
+    get:
+      summary: Get Program Page
+      description: Retrieves the Program page.
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the Program page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+
+  /signin-mitra:
+    get:
+      summary: Get Partner Login Page
+      description: Retrieves the login page for partners (Mitra).
+      tags:
+        - Pages
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the partner login page.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+
+  /auth/login_refresh:
+    post:
+      summary: Refresh User Session
+      description: >
+        Refreshes the user's session. This is typically done using an existing valid cookie
+        and returns a new session cookie.
+      tags:
+        - Authentication
+      responses:
+        '200':
+          description: Session successfully refreshed. A new session cookie is returned in the `Set-Cookie` header.
+          headers:
+            Set-Cookie:
+              description: >
+                Sets the new session cookie (`dts_ng_session`) for subsequent authenticated requests.
+              schema:
+                type: string
+                example: dts_ng_session=...; expires=...; Max-Age=...; path=/; Secure; httponly
+          content:
+            application/json:
+              schema:
+                # We are defining the response structure directly here.
+                # For more complex objects, we would use a $ref to the components section.
+                type: object
+                properties:
+                  status:
+                    type: boolean
+                    example: true
+                  message:
+                    type: string
+                    example: "Successfully refreshed token"
+        '404':
+          description: Not Found. The requested resource could not be found.
+
+  /auth/user-profile:
+    get:
+      summary: Get User Account Page
+      description: Retrieves different sections of the authenticated user's account page, such as profile, trivia, or survey, based on the 'menu' query parameter. This endpoint requires authentication.
+      tags:
+        - Pages
+        - User Profile
+      parameters:
+        - name: menu
+          in: query
+          description: Specifies the section of the user account page to display.
+          schema:
+            type: string
+            enum: [profile, trivia, survey]
+            example: "survey"
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Successful response, returning the HTML for the requested user account page section.
+          content:
+            text/html:
+              schema:
+                type: string
+        '304':
+          description: Not Modified. The client's cached version of the page is up-to-date.
+        '401':
+          description: Unauthorized. The user is not authenticated.
+        '404':
+          description: Not Found. The requested resource could not be found.
+
+  /_next/data/{buildId}/jadwal-pendaftaran.json:
+    get:
+      summary: Get Registration Schedule
+      description: >
+        Retrieves registration schedule data, likely for a specific page in a Next.js application.
+        Note: The `buildId` in the path is specific to a deployment and may change.
+      tags:
+        - Schedules
+      parameters:
+        - name: buildId
+          in: path
+          description: The build ID of the Next.js application.
+          required: true
+          schema:
+            type: string
+            example: 7ncFIugVWTFhB1nCmGdSO
+        - name: month
+          in: query
+          description: The month to filter the schedule for (e.g., YYYY-MM).
+          required: true
+          schema:
+            type: string
+            example: "2023-10"
+        - name: date
+          in: query
+          description: The specific date to filter the schedule for (e.g., YYYY-MM-DD).
+          required: true
+          schema:
+            type: string
+            example: "2023-10-05"
+      responses:
+        '200':
+          description: A JSON object containing the registration schedule data.
+          content:
+            application/json:
+              schema:
+                type: object # The specific structure of the response is not defined.
+
+  /jadwal-pelatihan:
+    get:
+      summary: Get Training Schedule Page
+      description: Retrieves the HTML page that displays the training schedule, optionally filtered by month and date.
+      tags:
+        - Pages
+      parameters:
+        - name: month
+          in: query
+          description: The month to filter the schedule for (e.g., YYYY-MM).
+          schema:
+            type: string
+            example: "2023-10"
+        - name: date
+          in: query
+          description: The specific date to filter the schedule for (e.g., YYYY-MM-DD).
+          schema:
+            type: string
+            example: "2023-10-05"
+      responses:
+        '200':
+          description: Successful response, returning the HTML page for the training schedule.
+          content:
+            text/html:
+              schema:
+                type: string
+
+  /general/akademi:
+    get:
+      summary: Get List of Academies
+      description: Retrieves a list of all available academies.
+      tags:
+        - General
+      responses:
+        '200':
+          description: A successful response returning a list of academies.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Akademi'
+
+  /home/akademi/{slug}:
+    get:
+      summary: Get Academy Details by Slug
+      description: Retrieves detailed information for a specific academy using its slug.
+      tags:
+        - General
+      parameters:
+        - name: slug
+          in: path
+          description: The unique slug for the academy (e.g., "TA").
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: A successful response returning the academy details.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AkademiDetailResponse'
+
+  /home/setting:
+    get:
+      summary: Get General Settings
+      description: Retrieves general application settings, such as logos.
+      tags:
+        - General
+      responses:
+        '200':
+          description: Successful response with general settings data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SettingResponse'
+        '404':
+          description: Not Found. The requested resource could not be found.
+# Components block: For defining reusable parts of your API, like data models (schemas).
+
+  /home/artikel:
+    get:
+      summary: Get List of Articles
+      description: Retrieves a paginated list of articles.
+      tags:
+        - Articles
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: The number of articles to return per page.
+          schema:
+            type: integer
+            default: 5
+      responses:
+        '200':
+          description: A successful response returning a paginated list of articles.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedArtikelResponse'
+
+  /publikasi/list-setting-galeri:
+    post:
+      summary: Get Gallery List/Settings
+      description: Retrieves a list of gallery items or settings based on a category and name filter.
+      tags:
+        - Publikasi
+      requestBody:
+        description: Filter criteria for the gallery list.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                kategori:
+                  type: string
+                  example: "publikasi"
+                nama:
+                  type: string
+                  example: "ss"
+      responses:
+        '200':
+          description: Successful response with gallery data.
+          content:
+            application/json:
+              schema:
+                type: object # Response structure is not defined, using a generic object.
+
+  /home/video:
+    get:
+      summary: Get List of Videos
+      description: Retrieves a paginated list of videos.
+      tags:
+        - Videos
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          description: The number of videos to return per page.
+          schema:
+            type: integer
+            default: 9
+      responses:
+        '200':
+          description: A successful response returning a paginated list of videos.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedVideoResponse'
+
+  /api/event:
+    post:
+      summary: Track an Event
+      description: Sends a tracking event, such as a pageview, to the analytics service.
+      tags:
+        - Analytics
+      # This endpoint is on a different server. The UI will allow you to select it.
+      servers:
+        - url: https://analytic.sdmdigital.id
+          description: Analytics Server
+      requestBody:
+        description: The event payload data.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                n:
+                  type: string
+                  description: The name of the event (e.g., "pageview").
+                u:
+                  type: string
+                  format: uri
+                  description: The URL where the event occurred.
+                d:
+                  type: string
+                  description: The domain of the website.
+                  nullable: true
+                r:
+                  type: string
+                  format: uri
+                  description: The referrer URL.
+                w:
+                  type: integer
+                  description: The width of the browser window.
+      responses:
+        '202':
+          description: The event was accepted for processing.
+  
+  /profil/profil-dashboard:
+    get:
+      summary: Get User Dashboard Data
+      description: Retrieves statistics and data for the authenticated user's dashboard. This endpoint requires authentication.
+      tags:
+        - User Profile
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Successful response with user dashboard data.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DashboardResponse'
+        '401':
+          description: Unauthorized. The user is not authenticated.
+        '404':
+          description: Not Found. The requested resource could not be found.
+
+  /profil/pelatihan/bookmark:
+    get:
+      summary: Get Bookmarked Trainings
+      description: Retrieves a list of trainings that the authenticated user has bookmarked. This endpoint requires authentication.
+      tags:
+        - User Profile
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Successful response with a list of bookmarked trainings.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookmarkResponse'
+        '401':
+          description: Unauthorized. The user is not authenticated.
+        '404':
+          description: Not Found. The requested resource could not be found.
+
+  /profil/profil-substansi:
+    get:
+      summary: Get User Substansi List
+      description: Retrieves a paginated list of "Substansi" items for the authenticated user. This endpoint requires authentication.
+      tags:
+        - User Profile
+      parameters:
+        - name: page
+          in: query
+          description: The page number to retrieve.
+          schema:
+            type: integer
+            default: 1
+        - name: order
+          in: query
+          description: The order of the results.
+          schema:
+            type: string
+            example: "terbaru"
+        - name: limit
+          in: query
+          description: The number of items to return per page.
+          schema:
+            type: integer
+            default: 5
+      security:
+        - cookieAuth: []
+      responses:
+        '200':
+          description: Successful response with a paginated list of Substansi items.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubstansiResponse'
+        '401':
+          description: Unauthorized. The user is not authenticated.
+        '404':
+          description: Not Found. The requested resource could not be found.
+
+# This helps keep your documentation DRY (Don't Repeat Yourself).
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: dts_ng_session
+  schemas:
+    # This is a reusable schema for an Academy object.
+    Akademi:
+      type: object
+      properties:
+        id:
+          type: integer
+          description: The unique identifier for the academy.
+          example: 1
+        nama:
+          type: string
+          description: The name of the academy.
+          example: "Fresh Graduate Academy"
+    # Schema for the detailed academy object from /home/akademi/{slug}
+    AkademiDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 194
+        nama:
+          type: string
+          example: "Thematic Academy"
+        sub_nama:
+          type: string
+          example: "Pelatihan Tematik"
+        deskripsi:
+          type: string
+          description: HTML content describing the academy.
+        logo:
+          type: string
+          description: Path to the academy's logo file.
+        icon:
+          type: string
+          description: Path to the academy's icon file.
+        brosur:
+          type: string
+          description: Path to the academy's brochure file.
+        slug:
+          type: string
+          example: "TA"
+    # Schema for the totals object within the academy detail response
+    AkademiTotals:
+      type: object
+      properties:
+        jml_tema:
+          type: integer
+        jml_mitra:
+          type: integer
+        jml_pelatihan:
+          type: integer
+    # Schema for the entire response of the Get Academy Details endpoint
+    AkademiDetailResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        result:
+          type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/AkademiDetail'
+            total:
+              $ref: '#/components/schemas/AkademiTotals'
+        message:
+          type: string
+    # Schema for a single article object
+    Artikel:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        slug:
+          type: string
+        content_preview:
+          type: string
+        thumbnail_url:
+          type: string
+          format: uri
+        published_at:
+          type: string
+          format: date-time
+    # Schema for pagination metadata
+    PaginationMeta:
+      type: object
+      properties:
+        current_page:
+          type: integer
+        last_page:
+          type: integer
+        per_page:
+          type: integer
+        total:
+          type: integer
+    # Schema for the paginated article list response
+    PaginatedArtikelResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Artikel'
+        meta:
+          $ref: '#/components/schemas/PaginationMeta'
+    # Schema for a single video object
+    Video:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        video_url:
+          type: string
+          format: uri
+        thumbnail_url:
+          type: string
+          format: uri
+        published_at:
+          type: string
+          format: date-time
+    # Schema for the paginated video list response
+    PaginatedVideoResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Video'
+        meta:
+          $ref: '#/components/schemas/PaginationMeta'
+    
+    # Schema for the statistics object in the dashboard response
+    DashboardStatistik:
+      type: object
+      properties:
+        jml_pelatihan:
+          type: integer
+          example: 0
+        jml_lulus:
+          type: integer
+          example: 0
+        jml_tidak_lulus:
+          type: integer
+          example: 0
+
+    # Schema for the main data object in the dashboard response
+    DashboardData:
+      type: object
+      properties:
+        statistik:
+          type: array
+          items:
+            $ref: '#/components/schemas/DashboardStatistik'
+        pelatihan:
+          type: array
+          items: {}
+        test_substansi:
+          type: array
+          items: {}
+        survey:
+          type: array
+          items: {}
+        trivia:
+          type: array
+          items: {}
+
+    # Schema for the entire dashboard response
+    DashboardResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        result:
+          type: object
+          properties:
+            data:
+              $ref: '#/components/schemas/DashboardData'
+        message:
+          type: string
+          example: "Profil User"
+
+    # Schema for the entire bookmark list response
+    BookmarkResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        result:
+          type: object
+          properties:
+            data:
+              type: array
+              description: A list of bookmarked items. The structure of each item is not defined.
+              items: {}
+        message:
+          type: string
+          example: "List Bookmark"
+
+    # Schema for the detailed pagination metadata for the Substansi response
+    SubstansiPaginationMeta:
+      type: object
+      properties:
+        total:
+          type: integer
+          example: 0
+        total_current:
+          type: integer
+          example: 0
+        current_page:
+          type: integer
+          example: 0
+        first_page:
+          type: integer
+          example: 1
+        last_page:
+          type: integer
+          example: 0
+        per_page:
+          type: integer
+          example: 5
+        from:
+          type: integer
+          example: 0
+        to:
+          type: integer
+          example: 0
+        prev:
+          type: string
+          nullable: true
+          example: null
+        next:
+          type: string
+          nullable: true
+          example: null
+
+    # Schema for the entire Substansi list response
+    SubstansiResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        result:
+          type: object
+          properties:
+            data:
+              type: array
+              description: A list of Substansi items. The structure of each item is not defined.
+              items: {}
+            meta:
+              $ref: '#/components/schemas/SubstansiPaginationMeta'
+        message:
+          type: string
+          example: "List Substansi User"
+
+    # Schema for a single education level object
+    Pendidikan:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 324
+        nama:
+          type: string
+          example: "S3"
+
+    # Schema for the entire Pendidikan list response
+    PendidikanResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        result:
+          type: array
+          description: A list of education level objects.
+          items:
+            $ref: '#/components/schemas/Pendidikan'
+        message:
+          type: string
+          example: "List Pendidikan"
+
+    # Schema for a single setting object
+    Setting:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 183
+        created_at:
+          type: string
+          format: date-time
+          example: "2010-12-30 04:27:58"
+        created_by:
+          type: string
+          example: "224417"
+        header_logo:
+          type: string
+          description: "Base64 encoded image data for the header logo."
+          example: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUg..."
+
+    # Schema for the entire Setting response
+    SettingResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        result:
+          type: array
+          items:
+            $ref: '#/components/schemas/Setting'
+        message:
+          type: string
+          example: "Setting - General"
